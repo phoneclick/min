@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>쿠폰 발급</title>
+<style>
+    body { 
+        font-family: Arial; 
+        text-align: center; 
+        padding-top: 80px;
+        background: #f7f7f7;
+    }
+    .box {
+        background: white;
+        width: 340px;
+        margin: auto;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .coupon {
+        font-size: 24px;
+        font-weight: bold;
+        margin: 20px 0;
+        word-break: break-all;
+    }
+    button {
+        padding: 14px 28px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #3c87ff;
+        color: white;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🎁 쿠폰 발급</h2>
+    <p>아래 버튼을 눌러 쿠폰을 받아가세요!</p>
+
+    <div id="coupon" class="coupon">쿠폰 미발급</div>
+
+    <button onclick="generateCoupon()">쿠폰 받기</button>
+</div>
+
+<script>
+function generateCoupon() {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let code = "";
+    for (let i = 0; i < 12; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    document.getElementById("coupon").innerText = code;
+}
+</script>
+
+</body>
+</html>
